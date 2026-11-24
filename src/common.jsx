@@ -42,8 +42,10 @@ export function Modal({ title, children, onClose, wide }) {
   </dialog>;
 }
 
+export const apiHref = path => `./api${path}`;
+
 export async function api(path, body) {
-  const response = await fetch(`/api${path}`, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const response = await fetch(apiHref(path), body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const value = await response.json();
   if (!response.ok) {
     const error = new Error(value.error ?? `HTTP ${response.status}`);

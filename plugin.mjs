@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { startWorkbench } from './lib/server.mjs';
+import { panelRoute } from './lib/harness.mjs';
 
 export const name = 'shuliu-workbench';
 export const inject = ['tools', 'llm'];
@@ -40,6 +41,15 @@ export function apply(ctx, config = {}) {
   };
   const app = startWorkbench({ port, directory, provider }).then(value => ({ value }), error => ({ error }));
   ctx.on('dispose', async () => { const result = await app; await result.value?.close(); });
+  ctx.inject(['webServer'], scope => scope.effect(() => scope.webServer.register(panelRoute(app))));
+  ctx.inject(['commands'], scope => scope.commands.register({
+    name: 'shuliu', description: '打开数流工坊数据工作台', recordInput: false,
+    async handler() {
+      const { value, error } = await app;
+      if (error) return { kind: 'error', text: `无法启动数流工坊：${error.message}` };
+      return { kind: 'success', text: `打开数流工坊：${value.url}。也可从 Harness 侧边栏的「数流工坊」进入。` };
+    },
+  }));
   ctx.tools.register({
     name: 'shuliu_workbench',
     description: '打开本地数流工坊。仅在用户要求编排工作流时传入 goal，使用画布已连接的数据源字段生成可审阅草稿，返回工作台链接。用户在工作台确认后应用。工具不执行步骤。',

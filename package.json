@@ -1,12 +1,13 @@
 {
   "name": "dsh-shuliu-workbench",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "数流工坊 · Data workflow workbench for DeepSeek Harness",
   "type": "module",
   "license": "Apache-2.0",
   "main": "./plugin.mjs",
   "exports": {
-    ".": "./plugin.mjs"
+    ".": "./plugin.mjs",
+    "./client": "./client.js"
   },
   "bin": {
     "shuliu": "./serve.mjs"
@@ -18,6 +19,7 @@
     "dist",
     "lib",
     "plugin.mjs",
+    "client.js",
     "serve.mjs",
     "cordis.patch.yml",
     "LICENSE",
@@ -26,6 +28,13 @@
     "NOTICE"
   ],
   "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     }

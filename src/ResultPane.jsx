@@ -1,6 +1,6 @@
 import { Activity, BarChart3, Database, Download, Table2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { api, formatTime, number } from './common.jsx';
+import { api, apiHref, formatTime, number } from './common.jsx';
 
 function DataTable({ data }) {
   return <div className="table-scroll"><table><thead><tr><th scope="col">#</th>{data.columns.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead><tbody>
@@ -94,7 +94,7 @@ export function ResultPane({ node, match, runs, runId, setRunId }) {
   return <section className="result panel" aria-label="节点输出">
     <header className="panel-heading result-heading"><div><Table2 size={17} /><h2>节点输出</h2>{node && <span className="result-name">{node.title}</span>}</div><div>
       {runs.length > 0 && <select aria-label="运行记录" className="run-picker" value={runId ?? ''} onChange={event => setRunId(event.target.value || null)}><option value="">各节点最新结果</option>{runs.map(run => <option key={run.id} value={run.id}>v{run.workflowVersion} · {formatTime(run.at)} · {run.id.slice(0, 6)}</option>)}</select>}
-      {path && <a className="icon-button" title="导出完整 CSV" aria-label="导出完整 CSV" href={`/api${path}/csv`}><Download size={16} /></a>}
+      {path && <a className="icon-button" title="导出完整 CSV" aria-label="导出完整 CSV" href={apiHref(`${path}/csv`)}><Download size={16} /></a>}
     </div></header>
     <div className="result-toolbar"><div className="result-tabs"><button className={tab === 'table' ? 'active' : ''} onClick={() => setTab('table')}><Table2 size={14} />数据预览</button><button className={tab === 'chart' ? 'active' : ''} onClick={() => setTab('chart')}><BarChart3 size={15} />可视化</button></div><span className="subtle">{data ? `${number.format(record?.rowCount ?? data.rowCount)} 行 · ${data.columns.length} 列` : node ? `步骤 v${node.version}` : ''}</span></div>
     {data ? tab === 'table' ? <DataTable data={data} /> : <>

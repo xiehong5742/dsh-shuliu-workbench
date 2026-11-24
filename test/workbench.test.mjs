@@ -132,6 +132,8 @@ test('实际 HTTP 接口生成和应用 AI 草稿、保存运行及导出 CSV', 
 test('Harness 工具注册，支持 text block 终止及凭证错误', async t => {
   const directory = await folder(t);
   let tool;
+  let command;
+  let route;
   let dispose;
   let authorized = true;
   const modelDraft = JSON.stringify({ title: '区域统计', steps: [
@@ -141,6 +143,10 @@ test('Harness 工具注册，支持 text block 终止及凭证错误', async t =
   mountPlugin({
     tools: { register(definition) { tool = definition; } },
     on(event, callback) { if (event === 'dispose') dispose = callback; },
+    inject([service], callback) {
+      if (service === 'commands') callback({ commands: { register(definition) { command = definition; } } });
+      if (service === 'webServer') callback({ effect: fn => fn(), webServer: { register(definition) { route = definition; } } });
+    },
     llm: { async *stream(options) {
       assert.equal(options.reasoningEffort, 'off');
       if (!authorized) {
@@ -154,6 +160,11 @@ test('Harness 工具注册，支持 text block 终止及凭证错误', async t =
   }, { port: 0, directory });
   t.after(dispose);
   assert.equal(tool.name, 'shuliu_workbench');
+  assert.equal(command.name, 'shuliu');
+  assert.equal(route.path, '/api/shuliu-workbench');
+  const opened = await command.handler();
+  assert.equal(opened.kind, 'success');
+  assert.match(opened.text, /http:\/\/127\.0\.0\.1:\d+/);
   const link = await tool.execute({ goal: '按区域统计订单数' });
   assert.match(link, /计算各区域订单总数/);
   assert.match(link, /#draft=[a-f0-9-]+/);

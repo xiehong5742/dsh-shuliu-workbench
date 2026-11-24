@@ -23,7 +23,7 @@ npm.cmd start
 安装使用原生 `dsh` 组合包格式。在包含发布包的目录中运行下列命令。可将 `web` 替换为自己使用的兼容 profile 名称。
 
 ```powershell
-dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.1.tgz
+dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.2.tgz
 dsh --profile web
 ```
 
@@ -31,11 +31,10 @@ Windows 桌面版附带的 `dsh.cmd` 如未加入 PATH，可以直接调用。�
 
 ```powershell
 $dsh = Join-Path $env:LOCALAPPDATA 'Programs/DeepSeek Harness/resources/runtime/cli/bin/dsh.cmd'
-& $dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.1.tgz
-& $dsh --profile web
+& $dsh plugin --profile desktop add ./dsh-shuliu-workbench-0.1.2.tgz
 ```
 
-打开 [Harness 启动的工作台](http://127.0.0.1:4318)，或在 Harness 对话中输入「用数流工坊打开数据工作台」。工具名为 `shuliu_workbench`，可以直接返回工作台地址。传入 `goal` 时，工具生成可审阅的草稿链接，用户可在画布上确认应用。
+在 Harness 侧边栏选择「数流工坊」。侧边栏空间不足时，可通过「更多」进入。`/shuliu` 本地指令也能返回工作台地址。可以直接打开 [Harness 启动的工作台](http://127.0.0.1:4318)。模型工具名为 `shuliu_workbench`，传入 `goal` 时会生成可审阅的草稿链接。
 
 插件通过 Harness LLM 服务使用已配置的模型凭证。默认适配器为 `deepseek-official`，模型为 `deepseek-v4-flash`。可在启动前设置 `SHULIU_HARNESS_PROVIDER`、`SHULIU_HARNESS_MODEL`、`SHULIU_PORT` 或 `SHULIU_DATA_DIR`。Harness 模式默认数据目录为 `DSH_HOME/shuliu-workbench`。
 
