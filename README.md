@@ -23,7 +23,7 @@ npm.cmd start
 安装使用原生 `dsh` 组合包格式。在包含发布包的目录中运行下列命令。可将 `web` 替换为自己使用的兼容 profile 名称。
 
 ```powershell
-dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.0.tgz
+dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.1.tgz
 dsh --profile web
 ```
 
@@ -31,7 +31,7 @@ Windows 桌面版附带的 `dsh.cmd` 如未加入 PATH，可以直接调用。�
 
 ```powershell
 $dsh = Join-Path $env:LOCALAPPDATA 'Programs/DeepSeek Harness/resources/runtime/cli/bin/dsh.cmd'
-& $dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.0.tgz
+& $dsh plugin --profile web add ./dsh-shuliu-workbench-0.1.1.tgz
 & $dsh --profile web
 ```
 

@@ -7,6 +7,7 @@ import { parseDataset, digest, toCsv } from '../lib/datasets.mjs';
 import { execute } from '../lib/operations.mjs';
 import { Conflict, Store } from '../lib/store.mjs';
 import { startWorkbench } from '../lib/server.mjs';
+import { apply as mountPlugin } from '../plugin.mjs';
 
 async function folder(t) {
   const directory = await mkdtemp(join(tmpdir(), 'shuliu-test-'));
@@ -126,4 +127,36 @@ test('实际 HTTP 接口生成和应用 AI 草稿、保存运行及导出 CSV', 
   const csv = await fetch(`${app.url}/api/runs/${id}/nodes/${node.id}/csv`);
   assert.equal(csv.status, 200);
   assert.match(await csv.text(), /"区域","订单数"/);
+});
+
+test('Harness 工具注册，支持 text block 终止及凭证错误', async t => {
+  const directory = await folder(t);
+  let tool;
+  let dispose;
+  let authorized = true;
+  const modelDraft = JSON.stringify({ title: '区域统计', steps: [
+    { id: 's1', source: 'd1', inputs: [], title: '销售订单', requirement: '读取订单', description: '读取订单数据。', program: null },
+    { id: 's2', source: null, inputs: ['s1'], title: '分区', requirement: '统计区域', description: '计算各区域订单总数。', program: { op: 'aggregate', groupBy: ['区域'], metrics: [{ method: 'count', as: '订单数' }] } },
+  ] });
+  mountPlugin({
+    tools: { register(definition) { tool = definition; } },
+    on(event, callback) { if (event === 'dispose') dispose = callback; },
+    llm: { async *stream(options) {
+      assert.equal(options.reasoningEffort, 'off');
+      if (!authorized) {
+        yield { type: 'finish', reason: { kind: 'error', failure: { code: 'MISSING_CREDENTIAL' } } };
+        return;
+      }
+      yield { type: 'text-delta', index: 0, text: modelDraft.slice(0, 12) };
+      yield { type: 'block-end', index: 0, block: { type: 'text', text: modelDraft } };
+      yield { type: 'finish', reason: { kind: 'stop' } };
+    } },
+  }, { port: 0, directory });
+  t.after(dispose);
+  assert.equal(tool.name, 'shuliu_workbench');
+  const link = await tool.execute({ goal: '按区域统计订单数' });
+  assert.match(link, /计算各区域订单总数/);
+  assert.match(link, /#draft=[a-f0-9-]+/);
+  authorized = false;
+  await assert.rejects(tool.execute({ goal: '按区域统计订单数' }), /MISSING_CREDENTIAL/);
 });
