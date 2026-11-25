@@ -30,7 +30,7 @@ try {
   if ($LASTEXITCODE -eq 0) {
     throw "Repository already exists: $existing. Refusing to overwrite or push automatically; inspect it first."
   }
-  Invoke-Gh -Arguments @('repo', 'create', $repository, '--public', '--description', '数流工坊：DeepSeek Harness 本地可视化数据工作台，固定版本便携安装包')
+  Invoke-Gh -Arguments @('repo', 'create', $repository, '--public', '--description', 'Shuliu Workbench: local visual data workflows for DeepSeek Harness with a pinned portable release')
   # Only attach the newly created repository. Existing remotes are never replaced.
   git remote add origin "https://github.com/$repository.git"
   if ($LASTEXITCODE -ne 0) { throw 'Failed to add new remote' }
@@ -39,7 +39,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Git push failed; repository may exist but source is not yet published' }
   git push origin --tags
   if ($LASTEXITCODE -ne 0) { throw 'Tag push failed' }
-  Invoke-Gh -Arguments (@('release', 'create', 'v0.1.2', '--repo', $repository, '--verify-tag', '--title', '数流工坊 0.1.2 · 可移植发行', '--notes-file', 'RELEASE-NOTES.md') + $files)
+  Invoke-Gh -Arguments (@('release', 'create', 'v0.1.2', '--repo', $repository, '--verify-tag', '--title', 'Shuliu Workbench 0.1.2 - portable release', '--notes-file', 'RELEASE-NOTES.md') + $files)
   Invoke-Gh -Arguments @('release', 'view', 'v0.1.2', '--repo', $repository, '--json', 'url,assets')
   Write-Output "Published https://github.com/$repository. Download the portable asset and re-check SHA256 before declaring external download verified."
 } finally { Pop-Location }
