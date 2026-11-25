@@ -40,7 +40,7 @@ $dsh = Join-Path $env:LOCALAPPDATA 'Programs/DeepSeek Harness/resources/runtime/
 - 生产依赖全部内置并锁定；前端使用相同编译产物。portable 仅变更包装元数据（固定依赖、声明 bundledDependencies、移除开发生命周期脚本），不改变应用代码。
 - 不分发作者的 API 密钥、导入文件、工作流历史、结果和浏览器资料。新用户看到同一内置销售示例，不会看到作者的私人项目。
 - AI 的具体输出受安装者选择的模型与输入影响，不能保证逐字一致；不同操作系统/浏览器/字体也不能保证像素级一致。
-- 原版 0.1.2 已在 DeepSeek Harness Desktop 0.2.2-rc.5（Windows）启用；portable 包已完成干净目录离线 npm 安装及 5 项功能测试，但尚未通过真实 Harness 插件管理器重新安装验证（不替换作者正在使用的安装）。要求 Node.js >=22.12，以及 Harness 的 tools、llm、webServer 和侧栏模块。macOS/Linux 使用相同纯 JavaScript 包，但本次尚未在它们的真实 Harness 上实测。
+- 原版 0.1.2 已在 DeepSeek Harness Desktop 0.2.2-rc.5（Windows）启用；portable 包已分别完成干净目录离线 npm 与 pnpm 11.28.5 安装，两份安装的 5 项功能测试均通过，但尚未通过真实 Harness 插件管理器重新安装验证（不替换作者正在使用的安装）。要求 Node.js >=22.12，以及 Harness 的 tools、llm、webServer 和侧栏模块。macOS/Linux 使用相同纯 JavaScript 包，但本次尚未在它们的真实 Harness 上实测。
 - 不承诺任意过去或未来版本、无 Web UI 的 headless profile、缺少相应 API 的自定义 profile 均可使用；这些限制不能靠发布包消除。
 
 ## 校验
