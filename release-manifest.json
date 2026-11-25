@@ -1,0 +1,104 @@
+{
+  "name": "dsh-shuliu-workbench",
+  "version": "0.1.2",
+  "sha256": "dee4c79ed14f316a5786e83e7d27a8efc2badc99ad938146c5821fc6631078db",
+  "runtimeFiles": {
+    "plugin.mjs": "56415e052a78297b303c7bafea81b42e64987d4352ea9e6e5d9d8cae2c32f69c",
+    "client.js": "08519fb96f5b642589ae087fb10543428ea152123ef10cf0b9a3a0ec1b0bdb41",
+    "serve.mjs": "c0ec2f2a5454dd94d0291a55d1d470678c332d597a7d915697505f9bdb84b51a",
+    "cordis.patch.yml": "048574cab096f4cb900598cf9d6f51f60693c8fb9a3fbee91c3714b8dc4fba0f",
+    "lib/datasets.mjs": "54cf87e3b28cd90e306e742b05b851ac23a956949f2661c059454382315b56a6",
+    "lib/harness.mjs": "a49a163219f5dd5598f37d257e887e0f65dbabe37bde34fe71b4d1bf90b7f8b0",
+    "lib/operations.mjs": "572ee21a3a931f0a1264f6aee4aa30546f078cad72c6e1a4cb39461c4d3bf883",
+    "lib/planner.mjs": "5455b1dd225d831147fb319905660e44c211a57899139e02abed603bd5f636a8",
+    "lib/server.mjs": "b7d1b44436dd607dbc29ea91db137bde0b9c4b23fc26390c720ae87822c5607d",
+    "lib/store.mjs": "4f44a31ff62f657f1f8f7c7112b9d9d9384f053591559d9248905d371ce707c6",
+    "lib/templates.mjs": "2c93cacd23536f96761cd8730b4b6bceca8c0c3b801c9968c035e8b587644ce4",
+    "dist/assets/index-Cdn2C59S.css": "85df2e9e31b0fce7a513829f598273d563bbcd05379d2a117db1e87ac5992162",
+    "dist/assets/index-DsWeg9c-.js": "35b86aa83f677a21e2b20639974b301402f783f7b25f01cafc801a6e3336b1fd",
+    "dist/index.html": "4f5845bc724c81f3a4e3510d5fbeb52803ef361cd5f6081c90f015881d0c6283",
+    "dist/third-party-licenses.md": "8ef2d6fa6cd041709d4896550590cde46fb73f6122dec9f07a5a48737663fcd1"
+  },
+  "bundledProductionDependencies": {
+    "node_modules/@xmldom/xmldom": {
+      "version": "0.8.15",
+      "integrity": "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA=="
+    },
+    "node_modules/bluebird": {
+      "version": "3.7.2",
+      "integrity": "sha512-XpNj6GDQzdfW+r2Wnn7xiSAd7TM3jzkxGXBGTtWKuSXv1xUV+azxAm8jdWZN06QTQk+2N2XB9jRDkvbmQmcRtg=="
+    },
+    "node_modules/core-util-is": {
+      "version": "1.0.3",
+      "integrity": "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ=="
+    },
+    "node_modules/duplexer2": {
+      "version": "0.1.4",
+      "integrity": "sha512-asLFVfWWtJ90ZyOUHMqk7/S2w2guQKxUI2itj3d92ADHhxUSbCMGi1f1cBcJ7xM1To+pE/Khbwo1yuNbMEPKeA=="
+    },
+    "node_modules/fflate": {
+      "version": "0.8.3",
+      "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA=="
+    },
+    "node_modules/fs-extra": {
+      "version": "11.3.1",
+      "integrity": "sha512-eXvGGwZ5CL17ZSwHWd3bbgk7UUpF6IFHtP57NYYakPvHOs8GDgDe5KJI36jIJzDkJ6eJjuzRA8eBQb6SkKue0g=="
+    },
+    "node_modules/graceful-fs": {
+      "version": "4.2.12",
+      "integrity": "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="
+    },
+    "node_modules/inherits": {
+      "version": "2.0.4",
+      "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ=="
+    },
+    "node_modules/isarray": {
+      "version": "1.0.0",
+      "integrity": "sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ=="
+    },
+    "node_modules/jsonfile": {
+      "version": "6.2.1",
+      "integrity": "sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q=="
+    },
+    "node_modules/node-int64": {
+      "version": "0.4.0",
+      "integrity": "sha512-O5lz91xSOeoXP6DulyHfllpq+Eg00MWitZIbtPfoSEvqIHdl5gfcY6hYzDWnj0qD5tz52PI08u9qUvSVeUBeHw=="
+    },
+    "node_modules/process-nextick-args": {
+      "version": "2.0.1",
+      "integrity": "sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag=="
+    },
+    "node_modules/read-excel-file": {
+      "version": "6.0.3",
+      "integrity": "sha512-RArrv7WzTHuYIRlBJEZV+JJOHPX5VaWtcDqO9KCprvePmqrPu4gjr+EtTTXkIm08LAHkjRFSn7yFAlFfCHHKuw=="
+    },
+    "node_modules/readable-stream": {
+      "version": "2.3.8",
+      "integrity": "sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA=="
+    },
+    "node_modules/safe-buffer": {
+      "version": "5.1.2",
+      "integrity": "sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g=="
+    },
+    "node_modules/string_decoder": {
+      "version": "1.1.1",
+      "integrity": "sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg=="
+    },
+    "node_modules/universalify": {
+      "version": "2.0.1",
+      "integrity": "sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw=="
+    },
+    "node_modules/unzipper": {
+      "version": "0.12.5",
+      "integrity": "sha512-tXYOi9R57Uj/2Z25SOs5RRSzq886MBQj2gY8dPL+xl/kv6s6SvByoKfAtvfVeEuhntWDgjd2o9p2lb4TVPAz0A=="
+    },
+    "node_modules/util-deprecate": {
+      "version": "1.0.2",
+      "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw=="
+    },
+    "node_modules/zod": {
+      "version": "4.6.7",
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Preserve byte-level engine hashes across Windows, macOS and Linux.
+* text=auto eol=lf
+*.tgz binary
+*.png binary
+*.zip binary
+# Keep upstream license bytes exactly as shipped.
+LICENSE -text whitespace=cr-at-eol,-blank-at-eof

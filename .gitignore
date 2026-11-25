@@ -1,5 +1,12 @@
 node_modules/
-dist/
 .shuliu/
 .env
+.env.*
+!.env.example
 *.tgz
+*.log
+.release-tools/
+release/
+data/
+results/
+project.json
