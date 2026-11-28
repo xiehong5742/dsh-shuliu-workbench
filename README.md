@@ -1,5 +1,7 @@
 # 数流工坊
 
+[中文](README.md) | [English](README.en.md)
+
 数流工坊是一款开源的本地数据工作流编辑器，也是 DeepSeek Harness 的 Cordis 插件。数据源、清洗、汇总和图表都用画布节点表示。用户可以先拖动、连接和配置步骤，再运行整个流程或某一个节点。
 
 ## 本地启动
@@ -39,6 +41,15 @@ $dsh = Join-Path $env:LOCALAPPDATA 'Programs/DeepSeek Harness/resources/runtime/
 插件通过 Harness LLM 服务使用已配置的模型凭证。默认适配器为 `deepseek-official`，模型为 `deepseek-v4-flash`。可在启动前设置 `SHULIU_HARNESS_PROVIDER`、`SHULIU_HARNESS_MODEL`、`SHULIU_PORT` 或 `SHULIU_DATA_DIR`。Harness 模式默认数据目录为 `DSH_HOME/shuliu-workbench`。
 
 使用 `dsh --profile web --dump-config` 可检查 `shuliu-workbench` 插件层。框架参考：[DeepSeek Harness 插件打包文档](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)。
+
+## 发布包与文档
+
+从 [v0.1.2 Release](https://github.com/xiehong5742/dsh-shuliu-workbench/releases/tag/v0.1.2) 下载安装包：
+
+- `dsh-shuliu-workbench-0.1.2-portable.tgz` — **推荐版**。内置预编译界面与固定版本的全部生产依赖，无需编译界面，也不需要额外插件市场。
+- `dsh-shuliu-workbench-0.1.2.tgz` — 标准版。
+
+详细安装步骤、SHA-256 校验方法与兼容性说明见 [INSTALL.md](INSTALL.md)。许可条款见 [LICENSE](LICENSE)，版本变更历史见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 操作方式
 
