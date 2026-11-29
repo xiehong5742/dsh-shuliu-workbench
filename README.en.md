@@ -1,6 +1,6 @@
 # Shuliu Workbench
 
-[中文](README.md) | [English](README.en.md)
+[中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [한국어](README.ko.md)
 
 Shuliu Workbench is an open-source local data workflow editor and a Cordis plugin for DeepSeek Harness. Data sources, cleaning, aggregation, and charts are all represented as nodes on a canvas. You can drag, connect, and configure steps first, then run the entire workflow or a single node.
 

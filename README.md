@@ -1,6 +1,6 @@
 # 数流工坊
 
-[中文](README.md) | [English](README.en.md)
+[中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [한국어](README.ko.md)
 
 数流工坊是一款开源的本地数据工作流编辑器，也是 DeepSeek Harness 的 Cordis 插件。数据源、清洗、汇总和图表都用画布节点表示。用户可以先拖动、连接和配置步骤，再运行整个流程或某一个节点。
 
