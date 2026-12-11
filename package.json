@@ -25,7 +25,8 @@
     "LICENSE",
     "README.md",
     "CHANGELOG.md",
-    "NOTICE"
+    "NOTICE",
+    "updates.json"
   ],
   "dsh": {
     "client": {

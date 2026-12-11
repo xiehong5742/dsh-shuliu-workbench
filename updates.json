@@ -1,0 +1,33 @@
+{
+  "source": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases",
+  "releases": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-11",
+      "notes": "「添加数据源」新增本地主流数据库（SQL Server / MySQL / Oracle）与 API 接口两种接入方式；「版本记录」改为插件升级入口，仅当存在更高版本时显示，可按需选择版本升级并查看每个版本的变更说明。",
+      "page": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/tag/v0.1.3",
+      "asset": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/download/v0.1.3/dsh-shuliu-workbench-0.1.3-portable.tgz"
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-11-24",
+      "notes": "在 DeepSeek Harness 侧边栏添加「数流工坊」面板和 /shuliu 本地指令；打开工作台无需等待模型回复。",
+      "page": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/tag/v0.1.2",
+      "asset": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/download/v0.1.2/dsh-shuliu-workbench-0.1.2-portable.tgz"
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-24",
+      "notes": "按 Harness 流式响应协议组装模型输出；凭证缺失、调用取消或超出输出上限时给出对应原因。",
+      "page": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/tag/v0.1.1",
+      "asset": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/download/v0.1.1/dsh-shuliu-workbench-0.1.1-portable.tgz"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-24",
+      "notes": "首次发布：可编排工作流、数据源与多输入端口、单节点与全量执行；支持 CSV/TSV/JSON/Excel/HTTPS 导入及清洗、筛选、汇总、关联、排序与绘图节点。",
+      "page": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/tag/v0.1.0",
+      "asset": "https://github.com/xiehong5742/dsh-shuliu-workbench/releases/download/v0.1.0/dsh-shuliu-workbench-0.1.0-portable.tgz"
+    }
+  ]
+}
